@@ -1,8 +1,9 @@
 // GET /api/admin/pendaftar : daftar pendaftar (JSON, atau CSV dengan ?format=csv).
-// Dilindungi Cloudflare Access pada path /admin/* dan /api/admin/*. Pemeriksaan header di bawah adalah lapis kedua.
+// Dilindungi Cloudflare Access pada path /admin/* dan /api/admin/*. JWT diverifikasi di sini sehingga hostname pages.dev pun aman.
+import { emailAccess } from '../../_access.js';
 const COLS = ['id','dibuat','nama','jk','nisn','tmplahir','tgllahir','agama','anak','alamat','hp','email','asal','lulus','ayah','ibu','kerja','hpwali','gel','kk','tinggal','info','status'];
 export async function onRequestGet({ request, env }) {
-  const surel = request.headers.get('Cf-Access-Authenticated-User-Email');
+  const surel = await emailAccess(request, env); // memverifikasi tanda tangan JWT Access, bukan sekadar header
   if (!surel) return new Response('Akses ditolak', { status: 403 });
   const { results } = await env.DB.prepare(`SELECT ${COLS.join(',')} FROM pendaftar ORDER BY id DESC LIMIT 2000`).all();
   if (new URL(request.url).searchParams.get('format') === 'csv') {

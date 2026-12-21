@@ -38,5 +38,5 @@ Di GitHub Pages formulir otomatis memakai cadangan WhatsApp.
 2. Storage & Databases, D1: buat database `spmb`, jalankan isi `schema.sql` di Console.
 3. Pages, Settings, Bindings: tambah D1 dengan nama variabel `DB` menunjuk ke database `spmb`.
 4. Turnstile: buat widget, isi Site Key pada atribut `data-sitekey` di `#ts` (pendaftaran.html), simpan Secret Key sebagai variabel rahasia `TURNSTILE_SECRET`.
-5. Zero Trust, Access: buat aplikasi untuk `smkitalkasyaf.my.id/admin*` dan `smkitalkasyaf.my.id/api/admin*`, izinkan hanya surel panitia.
+5. Zero Trust, Access: buat aplikasi untuk `smkitalkasyaf.my.id/admin*` dan `smkitalkasyaf.my.id/api/admin*`, izinkan hanya surel panitia. Setelah disimpan, salin Application Audience (AUD) Tag dan team domain (`<nama>.cloudflareaccess.com`), lalu isi sebagai variabel biasa di Pages: `ACCESS_AUD` dan `ACCESS_TEAM_DOMAIN`. Fungsi admin memverifikasi tanda tangan JWT Access, jadi akses tanpa Access ditolak (403).
 6. Custom domain: pindahkan `smkitalkasyaf.my.id` dan `www` ke proyek Pages (DNS A GitHub diganti CNAME Pages).
