@@ -251,3 +251,24 @@ a.app:hover h2{color:var(--sun)}
 .masuk-list a{padding:.7rem .9rem;border-radius:8px;text-decoration:none;font:600 .95rem var(--sans)}
 .masuk-list a:hover{background:var(--forest);color:#fff}
 @media(max-width:700px){.who{display:none}}
+
+/* Presensi guru */
+.pres{display:grid;grid-template-columns:minmax(0,1fr);gap:1.25rem;max-width:40rem}
+.pres .kartu{min-width:0;background:#fff;border:2px solid var(--forest);border-radius:14px;padding:1.4rem}
+.pres .jam{font:800 clamp(2.6rem,10vw,4rem)/1 var(--sans);color:var(--forest);letter-spacing:-.02em;margin:0}
+.pres .tgl{margin:.25rem 0 1rem;color:var(--muted);font:500 1rem var(--sans)}
+.pres .status{font:600 1.05rem var(--sans);margin:0 0 1rem}
+.pres .aksi{display:flex;flex-wrap:wrap;gap:.75rem}
+.pres .btn[disabled]{opacity:.45;cursor:not-allowed}
+.pres textarea,.pres input[type=month],.rkp input[type=month]{font:400 1rem var(--sans);padding:.6rem .7rem;border:2px solid var(--forest);border-radius:8px;width:100%;background:#fff}
+.pres label{display:block;font:600 .95rem var(--sans);margin:0 0 .35rem}
+.pres .pesan{min-height:1.5rem;font:600 1rem var(--sans);margin:.5rem 0 0}
+.pres .pesan.err{color:#a1260f}.pres .pesan.ok{color:var(--forest)}
+.pres table,.rkp table{border-collapse:collapse;width:100%;font:400 .95rem var(--sans)}
+.pres th,.pres td,.rkp th,.rkp td{border-bottom:1px solid var(--line);padding:.45rem .5rem;text-align:left}
+.pres th,.rkp th{background:var(--forest);color:#fff}
+.rkp{padding:2rem 0}.rkp .tw{overflow:auto;border:2px solid var(--forest);border-radius:8px;margin:1rem 0 2rem}
+.rkp .bar2{display:flex;flex-wrap:wrap;gap:.75rem;align-items:end;margin:1rem 0}
+.rkp .bar2 input{max-width:12rem}
+.lencana{display:inline-block;padding:.05rem .5rem;border-radius:999px;font:600 .85rem var(--sans);background:var(--line)}
+.lencana.terlambat{background:#f6dc9c}.lencana.izin,.lencana.sakit{background:#cfe3f4}.lencana.hadir{background:#cdeedb}

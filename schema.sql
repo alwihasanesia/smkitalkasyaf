@@ -27,3 +27,25 @@ CREATE TABLE IF NOT EXISTS pendaftar (
 );
 CREATE INDEX IF NOT EXISTS idx_pendaftar_dibuat ON pendaftar(dibuat);
 CREATE UNIQUE INDEX IF NOT EXISTS idx_pendaftar_nisn_tahun ON pendaftar(nisn, tahun);
+
+-- Presensi harian guru
+CREATE TABLE IF NOT EXISTS guru (
+  email  TEXT PRIMARY KEY,
+  nama   TEXT NOT NULL,
+  aktif  INTEGER NOT NULL DEFAULT 1,
+  dibuat TEXT NOT NULL DEFAULT (datetime('now'))
+);
+CREATE TABLE IF NOT EXISTS presensi_guru (
+  id      INTEGER PRIMARY KEY AUTOINCREMENT,
+  email   TEXT NOT NULL,
+  tanggal TEXT NOT NULL,          -- YYYY-MM-DD (WIB)
+  masuk   TEXT,                   -- HH:MM (WIB)
+  pulang  TEXT,
+  status  TEXT NOT NULL,          -- hadir | terlambat | izin | sakit
+  ket     TEXT,
+  lat     REAL,
+  lng     REAL,
+  dibuat  TEXT NOT NULL DEFAULT (datetime('now'))
+);
+CREATE UNIQUE INDEX IF NOT EXISTS idx_presensi_guru_hari ON presensi_guru(email, tanggal);
+CREATE INDEX IF NOT EXISTS idx_presensi_guru_tgl ON presensi_guru(tanggal);

@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Rekap presensi guru | SMK IT Al-Kasyaf</title>
+<link rel="icon" type="image/png" href="../../../favicon.png">
+<link rel="stylesheet" href="../../../assets/css/style.css"></head>
+<body><main class="wrap rkp" id="isi">
+<p><a href="../">← Presensi saya</a></p>
+<h1 style="font-size:2rem">Rekap presensi guru</h1>
+<div class="bar2">
+  <div><label for="bln" class="small">Bulan</label><input type="month" id="bln"></div>
+  <a class="btn btn-primary btn-sm" id="csv" href="#">Unduh CSV</a>
+</div>
+<p class="small" id="ket" aria-live="polite">Memuat…</p>
+<div class="tw"><table><thead><tr><th>Nama</th><th>Hadir</th><th>Terlambat</th><th>Izin</th><th>Sakit</th><th>Ubah nama</th></tr></thead><tbody id="r"></tbody></table></div>
+<h2 style="font:700 1.2rem var(--sans)">Rincian</h2>
+<div class="tw"><table><thead><tr><th>Tanggal</th><th>Nama</th><th>Status</th><th>Masuk</th><th>Pulang</th><th>Keterangan</th></tr></thead><tbody id="d"></tbody></table></div>
+</main>
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)};
+  var b=$('bln'); b.value=new Date(Date.now()+7*3600e3).toISOString().slice(0,7);
+  function td(t){var e=document.createElement('td');e.textContent=t==null?'':t;return e}
+  function muat(){
+    var m=b.value; if(!m)return;
+    $('csv').href='/guru/api/rekap?format=csv&bulan='+encodeURIComponent(m);
+    $('ket').textContent='Memuat…';
+    fetch('/guru/api/rekap?bulan='+encodeURIComponent(m),{credentials:'same-origin'}).then(function(r){if(!r.ok)throw r.status;return r.json()}).then(function(d){
+      $('ket').textContent=d.ringkasan.length+' guru, '+d.detail.length+' catatan.';
+      var r=$('r');r.textContent='';
+      d.ringkasan.forEach(function(g){
+        var tr=document.createElement('tr');
+        tr.appendChild(td(g.nama));[g.hadir,g.terlambat,g.izin,g.sakit].forEach(function(n){tr.appendChild(td(n))});
+        var c=document.createElement('td'),i=document.createElement('input');i.type='text';i.value=g.nama;i.maxLength=80;i.setAttribute('aria-label','Nama untuk '+g.email);i.style.cssText='font:400 .9rem var(--sans);padding:.3rem;width:10rem';
+        var k=document.createElement('button');k.type='button';k.className='btn btn-ghost btn-sm';k.textContent='Simpan';
+        k.onclick=function(){fetch('/guru/api/rekap',{method:'POST',credentials:'same-origin',headers:{'content-type':'application/json'},body:JSON.stringify({email:g.email,nama:i.value})}).then(function(x){return x.json()}).then(function(x){$('ket').textContent=x.pesan;muat()})};
+        c.appendChild(i);c.appendChild(k);tr.appendChild(c);r.appendChild(tr);
+      });
+      var dd=$('d');dd.textContent='';
+      d.detail.forEach(function(x){var tr=document.createElement('tr');[x.tanggal,x.nama,x.status,x.masuk||'-',x.pulang||'-',x.ket||''].forEach(function(v){tr.appendChild(td(v))});dd.appendChild(tr)});
+    }).catch(function(s){$('ket').textContent=s===403?'Halaman ini khusus admin.':'Tidak dapat memuat data.'});
+  }
+  b.addEventListener('change',muat);muat();
+})();
+</script></body></html>

@@ -1,5 +1,6 @@
 // Memverifikasi JWT Cloudflare Access (header Cf-Access-Jwt-Assertion).
-// Variabel lingkungan: ACCESS_TEAM_DOMAIN (contoh: "namatim.cloudflareaccess.com") dan ACCESS_AUD (Application Audience tag).
+// Variabel lingkungan: ACCESS_TEAM_DOMAIN (contoh: "namatim.cloudflareaccess.com") dan ACCESS_AUD (Application Audience tag;
+// boleh lebih dari satu, dipisah koma, karena tiap aplikasi Access punya AUD sendiri).
 const b64u = (s) => Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/').padEnd(Math.ceil(s.length / 4) * 4, '=')), (c) => c.charCodeAt(0));
 const dec = (s) => JSON.parse(new TextDecoder().decode(b64u(s)));
 
@@ -12,7 +13,8 @@ export async function emailAccess(request, env) {
     const head = dec(parts[0]), pay = dec(parts[1]);
     if (head.alg !== 'RS256') return null;
     const aud = Array.isArray(pay.aud) ? pay.aud : [pay.aud];
-    if (!aud.includes(env.ACCESS_AUD)) return null;
+    const diizinkan = String(env.ACCESS_AUD).split(',').map((x) => x.trim()).filter(Boolean);
+    if (!aud.some((a) => diizinkan.includes(a))) return null;
     if (pay.iss !== `https://${env.ACCESS_TEAM_DOMAIN}`) return null;
     if (!pay.exp || pay.exp * 1000 < Date.now()) return null;
     const r = await fetch(`https://${env.ACCESS_TEAM_DOMAIN}/cdn-cgi/access/certs`, { cf: { cacheTtl: 3600, cacheEverything: true } });

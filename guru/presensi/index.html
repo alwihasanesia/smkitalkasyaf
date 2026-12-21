@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Presensi Harian Guru | SMK IT Al-Kasyaf</title>
+<link rel="icon" type="image/png" href="../../favicon.png">
+<link rel="stylesheet" href="../../assets/css/style.css">
+</head>
+<body>
+<a class="skip" href="#isi">Langsung ke isi halaman</a>
+<header class="site-header"><div class="bar">
+  <a class="brand" href="../" aria-label="Kembali ke Anjungan Guru">
+    <img src="../../assets/img/logo.png" alt="" width="34" height="40">
+    <span>SMK IT Al-Kasyaf<small>Presensi Guru</small></span>
+  </a>
+  <span class="who" id="who"></span>
+  <a class="btn btn-ghost btn-sm" href="../">Anjungan</a>
+  <a class="btn btn-primary btn-sm" href="/cdn-cgi/access/logout?returnTo=https%3A%2F%2Fsmkitalkasyaf.my.id%2F">Keluar</a>
+</div></header>
+<main id="isi" class="anjungan"><div class="wrap">
+  <h1>Presensi harian</h1>
+  <p class="lede" id="sapa">Memuat…</p>
+  <div class="pres">
+    <section class="kartu" aria-labelledby="h-hari">
+      <h2 id="h-hari" class="small" style="margin:0 0 .5rem;font-family:var(--sans)">Hari ini</h2>
+      <p class="jam" id="jam">--:--</p>
+      <p class="tgl" id="tgl"></p>
+      <p class="status" id="status" aria-live="polite"></p>
+      <div class="aksi">
+        <button class="btn btn-primary" id="b-masuk" type="button" disabled>Presensi masuk</button>
+        <button class="btn btn-ghost" id="b-pulang" type="button" disabled>Presensi pulang</button>
+      </div>
+      <p class="pesan" id="pesan" role="status" aria-live="polite"></p>
+    </section>
+    <section class="kartu" id="k-izin" hidden>
+      <h2 style="margin:0 0 .75rem;font:700 1.1rem var(--sans);color:var(--forest)">Tidak hadir hari ini?</h2>
+      <label for="ket">Keterangan</label>
+      <textarea id="ket" rows="2" maxlength="300" placeholder="Contoh: demam, istirahat dari dokter"></textarea>
+      <div class="aksi" style="margin-top:.75rem">
+        <button class="btn btn-ghost btn-sm" id="b-izin" type="button">Catat izin</button>
+        <button class="btn btn-ghost btn-sm" id="b-sakit" type="button">Catat sakit</button>
+      </div>
+    </section>
+    <section class="kartu">
+      <h2 style="margin:0 0 .75rem;font:700 1.1rem var(--sans);color:var(--forest)">Riwayat bulan ini</h2>
+      <table><thead><tr><th>Tanggal</th><th>Status</th><th>Masuk</th><th>Pulang</th></tr></thead><tbody id="riwayat"></tbody></table>
+      <p class="small" id="kosong" hidden>Belum ada catatan bulan ini.</p>
+    </section>
+    <p id="t-rekap" hidden><a class="btn btn-primary btn-sm" href="rekap/">Rekap seluruh guru (admin)</a></p>
+  </div>
+</div></main>
+<script src="../../assets/js/presensi.js"></script>
+</body>
+</html>
