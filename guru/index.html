@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Anjungan Guru | SMK IT Al-Kasyaf</title>
+<link rel="icon" type="image/png" href="../favicon.png">
+<link rel="preload" href="../assets/fonts/bricolage-grotesque-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+<a class="skip" href="#isi">Langsung ke isi halaman</a>
+<header class="site-header">
+  <div class="bar">
+    <a class="brand" href="../index.html" aria-label="SMK IT Al-Kasyaf, ke beranda">
+      <img src="../assets/img/logo.png" alt="" width="34" height="40">
+      <span>SMK IT Al-Kasyaf<small>Anjungan Guru</small></span>
+    </a>
+    <span class="who" id="who" aria-live="polite"></span>
+    <a class="btn btn-ghost btn-sm" href="/cdn-cgi/access/logout">Keluar</a>
+  </div>
+</header>
+<main id="isi" class="anjungan">
+  <div class="wrap">
+    <h1>Anjungan Guru</h1>
+    <p class="lede" id="sapa">Aplikasi dan perangkat kerja untuk guru SMK IT Al-Kasyaf. Pilih aplikasi di bawah ini.</p>
+    <div class="apps" id="apps">
+      <div class="app empty"><h2>Belum ada aplikasi</h2><p>Aplikasi guru akan tampil di sini setelah diunggah. Tiap aplikasi dibuka dari alamat <code>/guru/nama-aplikasi/</code>.</p></div>
+    </div>
+    <p class="small" style="margin-top:2rem">Halaman ini hanya bisa dibuka dengan akun guru sekolah (@smkitalkasyaf.my.id).</p>
+  </div>
+</main>
+<script>
+(function(){
+  var w=document.getElementById('who');
+  fetch('/cdn-cgi/access/get-identity',{credentials:'same-origin'}).then(function(r){return r.ok?r.json():null}).then(function(d){
+    if(d&&d.email){w.textContent=d.email;}
+  }).catch(function(){});
+})();
+</script>
+</body>
+</html>

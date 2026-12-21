@@ -230,3 +230,24 @@ footer small{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.2);padding-
 .spmb label input:not([type=checkbox]),.spmb label select,.spmb label textarea{margin-top:.35rem}
 .spmb .hint{display:block;margin-top:.3rem}
 .hp-field{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+
+/* Anjungan guru dan siswa */
+.anjungan{padding:clamp(2rem,5vw,4rem) 0}
+.anjungan h1{font:800 clamp(2rem,5vw,3.2rem)/1.05 var(--sans);letter-spacing:-.02em;color:var(--forest);margin:0 0 .75rem}
+.anjungan .lede{max-width:36rem;margin:0 0 2rem}
+.apps{display:grid;grid-template-columns:repeat(auto-fill,minmax(15rem,1fr));gap:1.25rem}
+.app{display:block;background:#fff;border:2px solid var(--forest);border-radius:14px;padding:1.4rem;text-decoration:none;color:inherit}
+.app h2{font:700 1.15rem/1.2 var(--sans);margin:0 0 .4rem;color:var(--forest)}
+.app p{margin:0;font-size:.95rem}
+a.app:hover{background:var(--forest);color:#fff}
+a.app:hover h2{color:var(--sun)}
+.app.empty{border-style:dashed;grid-column:1/-1}
+.who{margin-left:auto;font:500 .9rem var(--sans);color:var(--teal);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:40vw}
+.masuk{position:relative}
+.masuk summary{list-style:none;cursor:pointer}
+.masuk summary::-webkit-details-marker{display:none}
+.masuk[open] summary{background:var(--forest);color:#fff}
+.masuk-list{position:absolute;right:0;top:calc(100% + .5rem);z-index:60;min-width:11rem;background:#fff;border:2px solid var(--forest);border-radius:12px;padding:.4rem;display:grid}
+.masuk-list a{padding:.7rem .9rem;border-radius:8px;text-decoration:none;font:600 .95rem var(--sans)}
+.masuk-list a:hover{background:var(--forest);color:#fff}
+@media(max-width:700px){.who{display:none}}
