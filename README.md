@@ -26,5 +26,5 @@ Lalu di Settings, Pages, isi Custom domain dan centang Enforce HTTPS setelah ser
 
 ## Sumber data
 Alamat, NPSN, izin operasional, sarana: Dapodik sekolah (2026). Visi, misi, dan tujuan: dokumen Visi, Misi, dan Tujuan sekolah.
-Struktur kurikulum: dokumen Struktur Kurikulum SMK IT Al-Kasyaf (berlaku mulai Semester Genap 2026/2027).
+Program kepesantrenan, program unggulan, PKL, ekstrakurikuler, dan muatan lokal: Kurikulum Satuan Pendidikan SMK IT Al-Kasyaf 2026/2027. Struktur mata pelajaran XI dan XII: struktur kurikulum baru yang berlaku mulai Semester Genap 2026/2027.
 Font (Bricolage Grotesque, Source Serif 4, Reem Kufi) berlisensi SIL OFL dan disimpan di `assets/fonts`.
