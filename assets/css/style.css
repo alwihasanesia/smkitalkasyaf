@@ -176,3 +176,57 @@ footer small{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.2);padding-
 .foto{width:var(--wrap);margin:0 auto 4rem}
 .foto img{display:block;width:100%;height:auto;border-radius:6px}
 .foto figcaption{margin-top:.6rem;font-size:.92rem;color:var(--muted)}
+
+/* halaman pendaftaran */
+.daftar-hero{padding-bottom:clamp(2.5rem,5vw,4rem)}
+.kicker{font:800 1.05rem var(--sans);color:var(--leaf);margin:0 0 .8rem}
+.daftar-hero h1{max-width:20ch}
+.jadwal{margin-top:clamp(2rem,4vw,3rem);display:grid;grid-template-columns:repeat(6,1fr);gap:.5rem 0;max-width:52rem}
+.months{grid-column:1/-1;display:grid;grid-template-columns:repeat(6,1fr);font:600 .85rem var(--sans);color:var(--muted);border-bottom:2px solid var(--forest)}
+.months span{padding:0 0 .4rem .6rem;border-left:1px solid var(--line)}
+.gel{display:flex;flex-direction:column;justify-content:center;padding:.9rem 1rem;border-radius:6px;font:600 .95rem/1.3 var(--sans);min-height:4.4rem}
+.gel b{font:800 1.2rem var(--sans)}
+.g1{grid-column:1/4;background:var(--sun);color:var(--ink)}
+.g2{grid-column:4/7;background:var(--forest);color:#fff;margin-left:.4rem}
+.section{padding:clamp(3rem,7vw,5.5rem) 0}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.5rem,5vw,5rem)}
+.ticks{list-style:none;margin:1rem 0 0;padding:0}
+.ticks li{padding:.65rem 0 .65rem 1.7rem;border-bottom:1px solid var(--line);position:relative;font-size:1.05rem}
+.ticks li::before{content:"";position:absolute;left:.15rem;top:1.05rem;width:.55rem;height:.55rem;border-radius:50%;background:var(--leaf)}
+.dark .form-head p{color:#d7e6da}
+.spmb{max-width:46rem;margin-top:2rem;gap:1.6rem}
+.spmb fieldset{border:0;border-top:2px solid var(--sun);margin:0;padding:1rem 0 0;display:grid;gap:1rem;min-width:0}
+.spmb legend{font:800 1.3rem var(--sans);padding:0 .8rem 0 0;color:#fff}
+.spmb .two{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.spmb label{color:#fff}
+.spmb label em{font:600 .8rem var(--sans);font-style:normal;color:var(--sun);margin-left:.4rem}
+.spmb .hint{font:400 .88rem var(--serif);color:#c3d6c8}
+.spmb input,.spmb select,.spmb textarea{font:400 1.05rem var(--serif);padding:.8rem 1rem;border:2px solid transparent;border-radius:6px;background:#fff;color:var(--ink);width:100%}
+.spmb input[readonly]{background:#e3ebe5}
+.spmb input:user-invalid,.spmb select:user-invalid,.spmb textarea:user-invalid{border-color:#ff9d8a}
+.spmb :focus-visible{outline-color:var(--sun)}
+.spmb .check{display:flex;gap:.8rem;align-items:flex-start;font:400 1rem/1.5 var(--serif)}
+.spmb .check input{width:1.3rem;height:1.3rem;margin-top:.2rem;flex:none;accent-color:var(--sun)}
+.form-actions{display:flex;flex-wrap:wrap;gap:.8rem}
+.btn-sun{background:var(--sun);border-color:var(--sun);color:var(--ink)}
+.btn-sun:hover{background:#fff;border-color:#fff}
+.btn-line{background:transparent;border-color:#fff;color:#fff}
+.btn-line:hover{background:#fff;color:var(--forest)}
+.dark .small{color:#c3d6c8}
+.qr{margin:1.5rem 0 0;display:flex;align-items:center;gap:1rem;font-size:.95rem;color:var(--muted)}
+.qr img{width:150px;height:150px;background:#fff;border:2px solid var(--forest);border-radius:6px;padding:.3rem}
+.brosur{margin:0}
+.brosur img{width:100%;max-width:30rem;height:auto;border:2px solid var(--forest);border-radius:6px;margin-inline:auto}
+.brosur figcaption{font-size:.95rem;color:var(--muted);text-align:center;margin-top:.6rem}
+@media (max-width:900px){
+  .duo{grid-template-columns:1fr}
+}
+@media (max-width:600px){
+  .spmb .two{grid-template-columns:1fr}
+  .gel{padding:.7rem .6rem;font-size:.82rem}
+  .gel b{font-size:1rem}
+}
+.spmb label{display:block}
+.spmb label input:not([type=checkbox]),.spmb label select,.spmb label textarea{margin-top:.35rem}
+.spmb .hint{display:block;margin-top:.3rem}
+.hp-field{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}

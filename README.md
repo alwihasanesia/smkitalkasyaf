@@ -28,3 +28,15 @@ Lalu di Settings, Pages, isi Custom domain dan centang Enforce HTTPS setelah ser
 Alamat, NPSN, izin operasional, sarana: Dapodik sekolah (2026). Visi, misi, dan tujuan: dokumen Visi, Misi, dan Tujuan sekolah.
 Program kepesantrenan, program unggulan, PKL, ekstrakurikuler, dan muatan lokal: Kurikulum Satuan Pendidikan SMK IT Al-Kasyaf 2026/2027. Struktur mata pelajaran XI dan XII: struktur kurikulum baru yang berlaku mulai Semester Genap 2026/2027.
 Font (Bricolage Grotesque, Source Serif 4, Reem Kufi) berlisensi SIL OFL dan disimpan di `assets/fonts`.
+
+## Pendaftaran di Cloudflare (Pages, D1, Turnstile, Access)
+
+Berkas `functions/`, `admin/`, dan `schema.sql` baru aktif setelah situs dihosting di Cloudflare Pages.
+Di GitHub Pages formulir otomatis memakai cadangan WhatsApp.
+
+1. Workers & Pages, Create, Pages, Connect to Git: pilih repo `smkitalkasyaf`, tanpa build command, output directory `/`.
+2. Storage & Databases, D1: buat database `spmb`, jalankan isi `schema.sql` di Console.
+3. Pages, Settings, Bindings: tambah D1 dengan nama variabel `DB` menunjuk ke database `spmb`.
+4. Turnstile: buat widget, isi Site Key pada atribut `data-sitekey` di `#ts` (pendaftaran.html), simpan Secret Key sebagai variabel rahasia `TURNSTILE_SECRET`.
+5. Zero Trust, Access: buat aplikasi untuk `smkitalkasyaf.my.id/admin*` dan `smkitalkasyaf.my.id/api/admin*`, izinkan hanya surel panitia.
+6. Custom domain: pindahkan `smkitalkasyaf.my.id` dan `www` ke proyek Pages (DNS A GitHub diganti CNAME Pages).

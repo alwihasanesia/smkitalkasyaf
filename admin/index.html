@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Daftar pendaftar SPMB | Panitia</title>
+<link rel="stylesheet" href="../assets/css/style.css">
+<style>.adm{padding:2rem 0}.adm table{border-collapse:collapse;width:100%;font:400 .92rem var(--sans)}.adm th,.adm td{border-bottom:1px solid var(--line);padding:.5rem .6rem;text-align:left;vertical-align:top}.adm th{background:var(--forest);color:#fff;position:sticky;top:0}.tw{overflow:auto;max-height:75vh;border:2px solid var(--forest);border-radius:6px;margin-top:1rem}</style></head>
+<body><main class="wrap adm">
+<h1 style="font-size:2rem">Pendaftar SPMB 2027/2028</h1>
+<p class="small" id="ket">Memuat…</p>
+<p><a class="btn btn-primary btn-sm" href="../api/admin/pendaftar?format=csv">Unduh CSV</a></p>
+<div class="tw"><table><thead><tr id="h"></tr></thead><tbody id="b"></tbody></table></div>
+</main>
+<script>
+(function(){
+  var C=[['id','No'],['dibuat','Masuk (UTC)'],['nama','Nama'],['jk','JK'],['nisn','NISN'],['tmplahir','Tempat lahir'],['tgllahir','Tgl lahir'],['asal','Sekolah asal'],['lulus','Lulus'],['ayah','Ayah'],['ibu','Ibu'],['hp','HP siswa'],['hpwali','HP wali'],['gel','Gelombang'],['tinggal','Tinggal'],['alamat','Alamat']];
+  var h=document.getElementById('h'),b=document.getElementById('b'),k=document.getElementById('ket');
+  C.forEach(function(c){var t=document.createElement('th');t.textContent=c[1];h.appendChild(t)});
+  fetch('../api/admin/pendaftar',{credentials:'same-origin'}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(function(d){
+    k.textContent=d.length+' pendaftar.';
+    d.forEach(function(r){var tr=document.createElement('tr');C.forEach(function(c){var td=document.createElement('td');td.textContent=r[c[0]]==null?'':r[c[0]];tr.appendChild(td)});b.appendChild(tr)});
+  }).catch(function(){k.textContent='Tidak dapat memuat data. Pastikan Anda masuk lewat Cloudflare Access.'});
+})();
+</script></body></html>
